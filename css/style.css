@@ -1,0 +1,668 @@
+/* ========================================
+   GAMING FORM
+   ESTILIZAÇÃO E IDENTIDADE VISUAL
+======================================== */
+
+/* ========================================
+   1. RESET E VARIÁVEIS
+======================================== */
+
+:root {
+  --color-background: #080914;
+  --color-surface: #111326;
+  --color-surface-light: #191c35;
+
+  --color-primary: #8b5cf6;
+  --color-secondary: #06d6e9;
+
+  --color-text: #f4f4ff;
+  --color-text-muted: #a2a5bd;
+
+  --color-border: rgba(139, 92, 246, 0.25);
+
+  --font-main: "Inter", sans-serif;
+
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding: 40px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-main);
+  color: var(--color-text);
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(139, 92, 246, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(6, 214, 233, 0.12),
+      transparent 35%
+    ),
+    var(--color-background);
+}
+
+/* ========================================
+   2. CONTAINER PRINCIPAL
+======================================== */
+
+.content {
+  width: 100%;
+  max-width: 1150px;
+  min-height: 650px;
+
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+
+  overflow: hidden;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 40px rgba(139, 92, 246, 0.1),
+    0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* ========================================
+   3. PAINEL VISUAL
+======================================== */
+
+.visual-panel {
+  position: relative;
+
+  min-height: 650px;
+  padding: 65px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    rgba(8, 9, 20, 0.92),
+    rgba(32, 18, 67, 0.88)
+  );
+}
+
+/* Efeitos decorativos do painel */
+
+.visual-panel::before {
+  content: "";
+
+  position: absolute;
+  width: 350px;
+  height: 350px;
+
+  top: -120px;
+  right: -120px;
+
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 50px rgba(139, 92, 246, 0.12),
+    inset 0 0 50px rgba(139, 92, 246, 0.08);
+}
+
+.visual-panel::after {
+  content: "";
+
+  position: absolute;
+  width: 250px;
+  height: 250px;
+
+  bottom: -120px;
+  left: -100px;
+
+  border: 1px solid rgba(6, 214, 233, 0.3);
+  border-radius: 50%;
+}
+
+/* Conteúdo textual */
+
+.visual-panel h1 {
+  position: relative;
+  z-index: 1;
+
+  max-width: 480px;
+
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    var(--color-secondary),
+    var(--color-primary)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.visual-panel p {
+  position: relative;
+  z-index: 1;
+
+  max-width: 450px;
+
+  color: var(--color-text-muted);
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   4. PAINEL DOS FORMULÁRIOS
+======================================== */
+
+.form-panel {
+  padding: 55px 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #14162b, #0e1020);
+}
+
+.form-container {
+  display: none;
+
+  width: 100%;
+  max-width: 390px;
+}
+
+.form-container.is-active {
+  display: block;
+
+  animation: formEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Títulos */
+
+.form-container h2 {
+  margin-bottom: 10px;
+
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.form-container > p:not(.form-switch):not(.form-feedback) {
+  margin-bottom: 35px;
+
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   5. CAMPOS DOS FORMULÁRIOS
+======================================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.input-group label {
+  color: #d8d9eb;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  min-height: 52px;
+
+  padding: 14px 16px;
+
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+
+  background: var(--color-surface-light);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+
+  outline: none;
+
+  transition: var(--transition);
+}
+
+.input-group input::placeholder {
+  color: #777b98;
+}
+
+.input-group input:focus {
+  border-color: var(--color-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.12),
+    0 0 15px rgba(139, 92, 246, 0.12);
+}
+
+/* ========================================
+   6. OPÇÕES DOS FORMULÁRIOS
+======================================== */
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.form-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  cursor: pointer;
+}
+
+.form-options input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+
+  accent-color: var(--color-primary);
+
+  cursor: pointer;
+}
+
+.form-options a,
+.form-switch a {
+  color: var(--color-secondary);
+
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: var(--transition);
+}
+
+.form-options a:hover,
+.form-switch a:hover {
+  color: var(--color-primary);
+}
+
+/* ========================================
+   7. BOTÕES
+======================================== */
+
+form button {
+  width: 100%;
+  min-height: 52px;
+
+  margin-top: 5px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  background: linear-gradient(100deg, var(--color-primary), #6840dc);
+
+  border: none;
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.2);
+
+  transition: var(--transition);
+}
+
+form button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+}
+
+form button:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   8. ALTERNÂNCIA DOS FORMULÁRIOS
+======================================== */
+
+.form-switch {
+  margin-top: 28px;
+
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ========================================
+   9. MENSAGENS DE FEEDBACK
+======================================== */
+
+.form-feedback {
+  min-height: 20px;
+
+  margin-top: 15px;
+
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.form-feedback.success {
+  color: #36d99a;
+}
+
+.form-feedback.error {
+  color: #ff647c;
+}
+
+/* ========================================
+   10. ANIMAÇÕES
+======================================== */
+
+/* Entrada principal */
+
+@keyframes formEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Entrada dos elementos internos */
+
+.form-container.is-active h2,
+.form-container.is-active > p:not(.form-switch):not(.form-feedback),
+.form-container.is-active form,
+.form-container.is-active .form-switch {
+  animation: contentEnter 0.5s ease both;
+}
+
+.form-container.is-active h2 {
+  animation-delay: 0.08s;
+}
+
+.form-container.is-active > p:not(.form-switch):not(.form-feedback) {
+  animation-delay: 0.14s;
+}
+
+.form-container.is-active form {
+  animation-delay: 0.2s;
+}
+
+.form-container.is-active .form-switch {
+  animation-delay: 0.3s;
+}
+
+@keyframes contentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeita usuários que preferem movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-container.is-active,
+  .form-container.is-active h2,
+  .form-container.is-active > p,
+  .form-container.is-active form,
+  .form-container.is-active .form-switch {
+    animation: none;
+  }
+}
+
+/* ========================================
+   11. RESPONSIVIDADE
+======================================== */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .visual-panel {
+    padding: 40px;
+  }
+
+  .form-panel {
+    padding: 45px 30px;
+  }
+
+  .visual-panel h1 {
+    font-size: 2.3rem;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 650px) {
+  body {
+    padding: 20px 14px;
+  }
+
+  .content {
+    max-width: 450px;
+
+    grid-template-columns: 1fr;
+
+    border-radius: 16px;
+  }
+
+  .visual-panel {
+    min-height: auto;
+    padding: 45px 30px;
+    gap: 15px;
+  }
+
+  .visual-panel h1 {
+    font-size: 2rem;
+  }
+
+  .visual-panel p {
+    font-size: 0.85rem;
+  }
+
+  .form-panel {
+    padding: 40px 28px;
+  }
+
+  .form-container h2 {
+    font-size: 1.65rem;
+  }
+}
+
+/* Celulares menores */
+
+@media (max-width: 380px) {
+  .visual-panel {
+    padding: 35px 22px;
+  }
+
+  .visual-panel h1 {
+    font-size: 1.7rem;
+  }
+
+  .form-panel {
+    padding: 35px 20px;
+  }
+
+  .form-options {
+    font-size: 0.72rem;
+  }
+}
+
+/* Acessibilidade: reduzir animações */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   12. ACABAMENTOS E REFINAMENTOS
+======================================== */
+
+/* Seleção de texto personalizada */
+
+::selection {
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+/* Barra de rolagem */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #514078;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Foco acessível para links e botões */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+/* Foco dos campos */
+
+.input-group input:focus-visible {
+  border-color: var(--color-secondary);
+
+  box-shadow:
+    0 0 0 3px rgba(6, 214, 233, 0.12),
+    0 0 18px rgba(6, 214, 233, 0.1);
+}
+
+/* Checkbox personalizado */
+
+.form-options input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Hover dos links */
+
+.form-options a:hover,
+.form-switch a:hover {
+  text-shadow: 0 0 12px rgba(6, 214, 233, 0.45);
+}
+
+/* Realce dos campos inválidos */
+
+.input-group input:user-invalid:not(:focus) {
+  border-color: rgba(255, 100, 124, 0.55);
+}
+
+/* Transição mais suave dos botões */
+
+form button {
+  position: relative;
+  overflow: hidden;
+}
+
+form button:hover {
+  filter: brightness(1.12);
+}
+
+/* Melhor aproveitamento do painel visual */
+
+.visual-panel {
+  isolation: isolate;
+}
+
+.visual-panel h1 {
+  text-shadow: 0 0 25px rgba(139, 92, 246, 0.12);
+}
+
+/* Ajustes para telas menores */
+
+@media (max-width: 650px) {
+  .visual-panel::before {
+    width: 220px;
+    height: 220px;
+  }
+
+  .visual-panel::after {
+    width: 170px;
+    height: 170px;
+  }
+
+  .form-panel {
+    min-width: 0;
+  }
+}

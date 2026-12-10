@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaming Form | Neox - Tech</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="content">
+      <section class="visual-panel">
+        <h1>Entre no jogo. Faça parte da comunidade.</h1>
+        <p>
+          Sua próxima experiência começa aqui. Conecte-se à sua conta, acompanhe
+          sua jornada e prepare-se para explorar novos desafios.
+        </p>
+        <p>Seu espaço. Sua comunidade. Seu próximo nível.</p>
+      </section>
+
+      <div class="form-panel">
+        <div class="form-container is-active">
+          <h2>BBem-vindo de volta, jogador!</h2>
+          <p>Sua jornada continua de onde parou.</p>
+
+          <form id="login-form">
+            <div class="input-group">
+              <label for="email">Usuário ou e-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Digite seu e-mail"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="password">Senha</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Digite sua senha"
+                required
+              />
+            </div>
+
+            <div class="form-options">
+              <label>
+                <input type="checkbox" name="remember" />
+                Lembrar de mim
+              </label>
+
+              <a href="#">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit">ENTRAR</button>
+          </form>
+
+          <p class="form-switch">
+            Não tem uma conta?
+            <a href="#" id="show-register">Criar conta</a>
+          </p>
+        </div>
+
+        <div class="form-container register-container">
+          <h2>Prepare-se para começar!</h2>
+
+          <p>Crie sua conta e entre para essa experiência.</p>
+
+          <form id="register-form">
+            <div class="input-group">
+              <label for="register-name">Nome de jogador</label>
+              <input
+                type="text"
+                id="register-name"
+                name="name"
+                placeholder="Escolha seu nome de jogador"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="register-email">E-mail</label>
+              <input
+                type="email"
+                id="register-email"
+                name="email"
+                placeholder="Digite seu e-mail"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="register-password">Senha</label>
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                placeholder="Crie uma senha"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="confirm-password">Confirmar senha</label>
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirm-password"
+                placeholder="Confirme sua senha"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div class="form-options">
+              <label>
+                <input type="checkbox" name="terms" required />
+                Aceito os termos e condições
+              </label>
+            </div>
+
+            <button type="submit">CRIAR CONTA</button>
+          </form>
+
+          <p class="form-switch">
+            Já tem uma conta?
+            <a href="#" id="show-login">Fazer login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
